@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "List of online orders"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: "The product id for this order"
+        data_tests:
+          - not_null
+      - name: quantity
+        description: "The quantity for this order"
+        data_tests:
+          - not_null
+      - name: order_detail_id
+        description: "The detail id for this order"
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: "The unit price for this order"
+        data_tests:
+          - not_null
+
+  - name: dim_order_details
+    description: "Details of order"
+    columns:
+      - name: order_id
+        description: "Details of order"
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "The customer id for this order"
+        data_tests:
+          - not_null
+      - name: order_date
+        description: "The date of the order"
+        data_tests:
+          - not_null
+      - name: total_amount
+        description: "The total amount for this order"
+        data_tests:
+          - not_null
+      - name: payment_method
+        description: "The payment method for this order"
+        data_tests:
+          - not_null
+      - name: shipping_country
+        description: "The country of the shipping address"
+        data_tests:
+          - not_null
+
+  - name: dim_customers
+    description: "Customer details"
+    columns:
+      - name: id
+        description: "Customer id"
+        data_tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Customer name"
+        data_tests:
+          - not_null
+      - name: email
+        description: "Customer email"
+        data_tests:
+          - not_null
+      - name: gender
+        description: "Customer gender"
+        data_tests:
+          - not_null
+      - name: signup_date
+        description: "Customer sign up date"
+        data_tests:
+          - not_null
+      - name: country
+        description: "Customer country"
+        data_tests:
+          - not_null
+
+  - name: dim_product
+    description: "Product details"
+    columns:
+      - name: id
+        description: "Product id"
+        data_tests:
+          - unique
+          - not_null
+      - name: name
+        description: "Product name"
+        data_tests:
+          - not_null
+      - name: category
+        description: "Product category"
+        data_tests:
+          - not_null
+      - name: price
+        description: "Product price"
+        data_tests:
+          - not_null
+      - name: stock_qty
+        description: "Product stock quantity"
+        data_tests:
+          - not_null
+      - name: brand
+        description: "Product brand"
+        data_tests:
+          - not_null
+
+  - name: dim_product_review
+    description: "Product reviews"
+    columns:
+      - name: id
+        description: "Review id"
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: "Product id"
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: "Customer id"
+        data_tests:
+          - not_null
+      - name: rating
+        description: "Product rating"
+        data_tests:
+          - not_null
+      - name: description
+        description: "Review description"
+        data_tests:
+          - not_null
+      - name: date
+        description: "Review date"
+        data_tests:
+          - not_null
